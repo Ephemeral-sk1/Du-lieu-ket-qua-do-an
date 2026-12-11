@@ -1,0 +1,52 @@
+=== Bảng 3.1. AUROC (trung bình qua 4 cách chia) ===
+nhóm     PatchCore: TB ± độ lệch (nhỏ nhất – lớn nhất)        phép đo đơn giản tốt nhất       
+sunset   0.716 ± 0.091 (0.609 – 0.809)                       Tương phản, cao hơn nắng: 0.950 (tệ nhất 0.91)
+foggy    0.487 ± 0.118 (0.366 – 0.594)                       Bão hòa, thấp hơn nắng: 0.949 (tệ nhất 0.90)
+cloudy   0.343 ± 0.126 (0.210 – 0.514)                       Tương phản, cao hơn nắng: 0.703 (tệ nhất 0.57)
+ple      0.968 ± 0.010 (0.959 – 0.981)                       Bão hòa, thấp hơn nắng: 0.962 (tệ nhất 0.91)
+
+=== Bảng 3.2. Giá trị trung bình của các phép đo đơn giản theo nhóm ===
+nhóm         Độ sáng  Tương phản     Bão hòa      Độ nét    Kênh tối
+sunny         125.17       47.93      118.81     2946.50       40.06
+sunset        113.36       70.10      132.91     2641.78       40.20
+foggy         111.04       41.30       59.98      976.27       72.99
+cloudy        119.03       53.10      123.96     2961.69       38.74
+ple           141.70       52.05       56.79     2546.76       77.18
+
+=== Bảng 3.3. Tỉ lệ phát hiện / báo nhầm (%) — ngưỡng từ một quỹ đạo sunny, kiểm tra trên quỹ đạo sunny còn lại ===
+(4 cách chia × 2 chiều đổi vai = 8 lần đo; TB ± độ lệch (nhỏ nhất – lớn nhất))
+nhóm     PatchCore: phát hiện         PatchCore: báo nhầm      đơn giản: phát hiện        đơn giản: báo nhầm      
+sunset   13.9 ± 20.0 (1 – 51)         10.0 ± 13.4 (0 – 39)     77.2 ± 21.3 (41 – 94)      11.4 ± 16.1 (0 – 49)       [Tương phản]
+foggy    7.6 ± 9.4 (0 – 22)           10.0 ± 13.4 (0 – 39)     84.5 ± 13.8 (56 – 99)      23.1 ± 29.4 (0 – 67)       [Bão hòa]
+cloudy   4.0 ± 5.1 (0 – 13)           10.0 ± 13.4 (0 – 39)     20.6 ± 18.0 (0 – 40)       11.4 ± 16.1 (0 – 49)       [Tương phản]
+ple      85.3 ± 9.0 (72 – 98)         10.0 ± 13.4 (0 – 39)     86.1 ± 16.6 (49 – 100)     23.1 ± 29.4 (0 – 67)       [Bão hòa]
+
+=== Bảng 3.4. Ma trận nhầm lẫn và F1 (ngưỡng từ sunny6, kiểm thử trên sunny7) ===
+nhóm     phương pháp    TN   FP   FN   TP     F1
+sunset   PatchCore     100    0  198    2   0.02
+sunset   Tương phản     51   49   13  187   0.86
+         (đoán hết = bất thường)  F1 = 0.80
+foggy    PatchCore     100    0  200    0   0.00
+foggy    Bão hòa       100    0   44  156   0.88
+         (đoán hết = bất thường)  F1 = 0.80
+cloudy   PatchCore     100    0  199    1   0.01
+cloudy   Tương phản     51   49  121   79   0.48
+         (đoán hết = bất thường)  F1 = 0.80
+ple      PatchCore     100    0   64  236   0.88
+ple      Bão hòa       100    0   52  248   0.91
+         (đoán hết = bất thường)  F1 = 0.86
+
+=== Bảng 3.5. image-AUROC cách chia gốc kèm khoảng tin cậy bootstrap 95% (1000 lần, hạt giống 0) ===
+nhóm     PatchCore                phép đo đơn giản tốt nhất     
+sunset   0.609 [0.557, 0.666]     0.926 [0.901, 0.948]  (Tương phản)
+foggy    0.366 [0.311, 0.425]     0.947 [0.925, 0.968]  (Bão hòa)
+cloudy   0.315 [0.264, 0.369]     0.671 [0.613, 0.725]  (Tương phản)
+ple      0.962 [0.947, 0.977]     0.968 [0.955, 0.979]  (Bão hòa)
+
+=== Bảng 3.6. Điểm tin cậy r(x) = 1 − F_val(s(x)); r gần 0 = bất thường rõ rệt ===
+nhóm ảnh                     hiệu chỉnh sunny6: r trung vị   % r<0.05   hiệu chỉnh sunny7: r trung vị   % r<0.05
+sunny còn lại (bình thường)                            0.21         0                             0.76        13
+sunset                                                 0.22         1                             0.53         4
+foggy                                                  0.63         0                             0.86         8
+cloudy                                                 0.68         0                             0.90         4
+ple                                                    0.00        78                             0.00        87

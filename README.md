@@ -59,9 +59,17 @@ Do dung lượng dữ liệu ảnh và trọng số mô hình vượt khuyến n
 ## Hướng dẫn tái lập nhanh
 
 1. Tải bộ dữ liệu đã chia từ [**Du-lieu-MidAir-Split**](https://github.com/Ephemeral-sk1/Du-lieu-MidAir-Split) và đặt vào thư mục `datasets/MidAir_Split/`.
-2. (Tuỳ chọn) Tải sẵn trọng số mô hình 4 cách chia từ [**Ket-qua-PatchCore-CV**](https://github.com/Ephemeral-sk1/Ket-qua-PatchCore-CV) và đặt vào `results/Patchcore/`.
-3. Tạo lại toàn bộ bảng số liệu và Hình 1 từ các file `.csv` có sẵn:
-   ```bash
-   python make_report_table.py
-   ```
-4. Ảnh bất thường nhân tạo (`synthetic_A67`, ~1.31 GB) không lưu trực tiếp trên GitHub nhưng có thể tái tạo bằng `doichung.py` từ tập `sunny6`, `sunny7` trong `Du-lieu-MidAir-Split`.
+2. **Lưu ý cấu hình đường dẫn:** Trước khi chạy lại các script thực nghiệm/huấn luyện trên máy cục bộ, hãy cập nhật biến đường dẫn gốc `BASE` / `ROOT` (hiện đang đặt theo máy tác giả tại `D:\BKU\doxan\...`) trong `prepare_dataset.py`, `train_midair.py`, `simple_stats.py`, `check_size.py` và `test.py` cho khớp với thư mục `datasets/MidAir_Split/` trên máy của bạn.
+3. (Tuỳ chọn) Tải sẵn trọng số mô hình 4 cách chia từ [**Ket-qua-PatchCore-CV**](https://github.com/Ephemeral-sk1/Ket-qua-PatchCore-CV) và đặt vào `results/Patchcore/`.
+4. Tạo lại toàn bộ bảng số liệu và Hình 1 từ các file `.csv` có sẵn:
+```bash
+python make_report_table.py
+```
+5. Ảnh bất thường nhân tạo (`synthetic_A67`, ~1.31 GB) không lưu trực tiếp trên GitHub nhưng có thể tái tạo bằng `doichung.py` từ tập `sunny6`, `sunny7` trong `Du-lieu-MidAir-Split`.
+
+---
+
+## Giấy phép (License)
+
+- Mã nguồn trong kho lưu trữ này được phát hành theo giấy phép **MIT** (xem tệp `LICENSE`).
+- Các hình ảnh và đầu ra trực quan tạo từ bộ dữ liệu **Mid-Air** tuân theo giấy phép gốc `CC BY-NC-SA 4.0` (Fonder & Van Droogenbroeck, CVPRW 2019, https://midair.ulg.ac.be).
